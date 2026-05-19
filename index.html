@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QRKEY — Generador para Llaveros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ── HEADER ── -->
+    <header class="header">
+      <div class="header-tag">GENERADOR DE PRECISIÓN · v1.0</div>
+      <h1 class="logo">QR<span class="logo-accent">KEY</span></h1>
+      <p class="tagline">Optimizado para impresión en llaveros de 3 × 3 cm</p>
+      <div class="specs-bar">
+        <span class="spec">CORRECCIÓN L</span>
+        <span class="spec-dot">·</span>
+        <span class="spec">300 DPI</span>
+        <span class="spec-dot">·</span>
+        <span class="spec">PNG + SVG</span>
+        <span class="spec-dot">·</span>
+        <span class="spec">100% OFFLINE</span>
+      </div>
+    </header>
+
+    <!-- ── INPUT ── -->
+    <section class="input-section">
+
+      <div class="field">
+        <label class="field-label" for="url-input">URL</label>
+        <div class="field-wrap">
+          <input
+            type="text"
+            id="url-input"
+            class="field-input"
+            placeholder="https://ejemplo.com"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <div class="counter">
+            <span id="char-count">0</span><span class="counter-max"> chars</span>
+          </div>
+        </div>
+
+
+      </div>
+
+      <button id="generate-btn" class="btn-generate">
+        <span class="btn-label">Generar QR</span>
+        <span class="btn-arrow">→</span>
+      </button>
+
+      <div id="error-msg" class="error-msg hidden"></div>
+
+    </section>
+
+    <!-- ── EMPTY STATE ── -->
+    <div id="empty-state" class="empty-state">
+      <div class="empty-icon-wrap">
+        <svg class="ghost-qr" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- finder pattern TL -->
+          <rect x="2" y="2" width="11" height="11" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="4.5" y="4.5" width="6" height="6" rx="0.5" fill="currentColor"/>
+          <!-- finder pattern TR -->
+          <rect x="27" y="2" width="11" height="11" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="29.5" y="4.5" width="6" height="6" rx="0.5" fill="currentColor"/>
+          <!-- finder pattern BL -->
+          <rect x="2" y="27" width="11" height="11" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <rect x="4.5" y="29.5" width="6" height="6" rx="0.5" fill="currentColor"/>
+          <!-- timing + scattered data modules -->
+          <rect x="15" y="2" width="2" height="2" fill="currentColor" opacity="0.7"/>
+          <rect x="19" y="2" width="2" height="2" fill="currentColor" opacity="0.7"/>
+          <rect x="23" y="2" width="2" height="2" fill="currentColor" opacity="0.7"/>
+          <rect x="2" y="15" width="2" height="2" fill="currentColor" opacity="0.7"/>
+          <rect x="2" y="19" width="2" height="2" fill="currentColor" opacity="0.7"/>
+          <rect x="2" y="23" width="2" height="2" fill="currentColor" opacity="0.7"/>
+          <rect x="15" y="6"  width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="21" y="8"  width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="15" y="14" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="19" y="14" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="23" y="14" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="15" y="18" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="19" y="20" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="15" y="27" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="21" y="29" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="23" y="27" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="15" y="33" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="19" y="35" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="25" y="33" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="27" y="15" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="31" y="15" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="35" y="15" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="29" y="19" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="33" y="21" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="27" y="25" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="31" y="23" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="35" y="27" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="29" y="31" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="33" y="35" width="2" height="2" fill="currentColor" opacity="0.35"/>
+          <rect x="37" y="33" width="2" height="2" fill="currentColor" opacity="0.35"/>
+        </svg>
+      </div>
+      <p class="empty-heading">Tu QR para llavero</p>
+      <ul class="empty-list">
+        <li>URLs cortas producen QR más simples y legibles a pequeño tamaño</li>
+        <li>Corrección L = mínima redundancia = máxima simplicidad</li>
+        <li>Descarga en PNG 300 DPI o SVG vectorial listo para imprenta</li>
+      </ul>
+    </div>
+
+    <!-- ── RESULTADO ── -->
+    <div id="result-state" class="result-state hidden">
+
+      <!-- QR grande -->
+      <div class="qr-block">
+        <div class="block-label">VISTA COMPLETA</div>
+        <div class="qr-display">
+          <canvas id="qr-main"></canvas>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Vista llavero -->
+      <div class="qr-block">
+        <div class="block-label">SIMULACIÓN REAL — LLAVERO 3 × 3 CM (96 DPI)</div>
+        <div class="keychain-area">
+          <div class="keychain-holder">
+            <div class="ruler-strip ruler-top">
+              <div class="ruler-ticks"></div>
+              <span class="ruler-label-left">0</span>
+              <span class="ruler-label-right">3 cm</span>
+            </div>
+            <div class="keychain-frame">
+              <canvas id="qr-preview" width="113" height="113"></canvas>
+            </div>
+            <div class="keychain-caption">113 × 113 px</div>
+          </div>
+        </div>
+        <div id="version-info" class="version-info"></div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- Descargas -->
+      <div class="downloads-block">
+        <div class="block-label">EXPORTAR</div>
+        <div class="downloads-grid">
+          <button id="dl-png" class="dl-btn">
+            <span class="dl-format">PNG</span>
+            <span class="dl-spec">354 × 354 px · 300 DPI</span>
+          </button>
+          <button id="dl-svg" class="dl-btn">
+            <span class="dl-format">SVG</span>
+            <span class="dl-spec">Vectorial · Para imprenta</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+    <!-- /result-state -->
+
+  </div>
+  <!-- /container -->
+
+  <footer class="footer">
+    <span class="footer-led"></span>
+    Sin conexión a servidores — funciona completamente offline
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
