@@ -1,41 +1,39 @@
-# QRKEY — QR Generator for Keychains
+# QRKEY — Generador de QR para Llaveros
 
-A precision QR code generator optimized for printing on small keychains (~3×3 cm). Built with vanilla HTML, CSS, and JavaScript — no frameworks, no build tools, no server required.
+Generador de códigos QR optimizado para impresión en llaveros pequeños (~3×3 cm). Construido con HTML, CSS y JavaScript vanilla — sin frameworks, sin bundlers, sin servidor.
 
-**Open `index.html` directly in any browser and it works.**
-
-![QRKEY Preview](https://raw.githubusercontent.com/Deibyd07/QR-Key/main/preview.png)
+**Abre `index.html` directamente en el navegador y funciona.**
 
 ---
 
-## Features
+## Características
 
-- **Maximum simplicity** — always uses error correction level `L` to produce the fewest possible modules, making the QR readable even at very small print sizes
-- **Auto URL cleaning** — strips tracking parameters (`usp`, `utm_*`, `fbclid`, `gclid`, etc.) before encoding, shortening the URL and reducing QR complexity without breaking the destination link
-- **Auto protocol** — paste any URL with or without `https://`; it gets normalized automatically
-- **Real-size preview** — 113×113 px container (= 3 cm at 96 DPI) shows exactly how the QR will look on the keychain
-- **QR version indicator** — displays the QR version and module grid size with a color-coded status (green ≤ v5, yellow ≤ v10, red > v10)
-- **Export PNG** — 354×354 px canvas (= 3 cm at 300 DPI), guaranteed white background, ready for print
-- **Export SVG** — scalable vector with `viewBox="0 0 100 100"`, ready for any print software
-- **100% offline** — all QR generation happens in the browser; no data is sent to any server
-
----
-
-## Usage
-
-1. Clone or download the repository
-2. Open `index.html` in your browser
-3. Paste any URL (Google Drive, short links, custom domains, etc.)
-4. Click **Generar QR** or press `Enter`
-5. Download as **PNG** (for digital printing) or **SVG** (for vector/imprenta)
+- **Máxima simplicidad** — siempre usa nivel de corrección de errores `L` para producir la menor cantidad de módulos posible, haciendo el QR legible incluso a tamaños de impresión muy pequeños
+- **Limpieza automática de URLs** — elimina parámetros de rastreo (`usp`, `utm_*`, `fbclid`, `gclid`, etc.) antes de codificar, acortando la URL y reduciendo la complejidad del QR sin romper el enlace de destino
+- **Protocolo automático** — pega cualquier URL con o sin `https://`; se normaliza automáticamente
+- **Vista previa a tamaño real** — contenedor de 113×113 px (= 3 cm a 96 DPI) muestra exactamente cómo se verá el QR en el llavero
+- **Indicador de versión QR** — muestra la versión y el tamaño de la cuadrícula de módulos con estado por color (verde ≤ v5, amarillo ≤ v10, rojo > v10)
+- **Exportar PNG** — lienzo de 354×354 px (= 3 cm a 300 DPI), fondo blanco garantizado, listo para imprimir
+- **Exportar SVG** — vector escalable con `viewBox="0 0 100 100"`, listo para cualquier software de impresión
+- **100% offline** — toda la generación ocurre en el navegador; no se envía ningún dato a servidores externos
 
 ---
 
-## URL Cleaning
+## Uso
 
-Long URLs produce denser, harder-to-scan QR codes. QRKEY automatically removes known tracking parameters that don't affect the destination:
+1. Clona o descarga el repositorio
+2. Abre `index.html` en tu navegador
+3. Pega cualquier URL (Google Drive, enlaces cortos, dominios personalizados, etc.)
+4. Haz clic en **Generar QR** o presiona `Enter`
+5. Descarga en **PNG** (para impresión digital) o **SVG** (para imprenta o grabado láser)
 
-| Parameter | Source |
+---
+
+## Limpieza de URLs
+
+Las URLs largas producen QR más densos y difíciles de escanear. QRKEY elimina automáticamente los parámetros de rastreo conocidos que no afectan el destino:
+
+| Parámetro | Origen |
 |-----------|--------|
 | `usp` | Google Drive / Gmail |
 | `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `utm_id` | UTM Analytics |
@@ -44,50 +42,50 @@ Long URLs produce denser, harder-to-scan QR codes. QRKEY automatically removes k
 | `_ga`, `_gl` | Google Analytics |
 | `mc_cid`, `mc_eid` | Mailchimp |
 
-When parameters are removed, a green notice shows the exact URL that was encoded in the QR.
+Cuando se eliminan parámetros, aparece un aviso verde con la URL exacta que fue codificada en el QR.
 
-**Example:**
+**Ejemplo:**
 ```
-Input:   https://drive.google.com/file/d/15DZCky.../view?usp=drivesdk
-Encoded: https://drive.google.com/file/d/15DZCky.../view
+Entrada:   https://drive.google.com/file/d/15DZCky.../view?usp=drivesdk
+Codificado: https://drive.google.com/file/d/15DZCky.../view
 ```
 
 ---
 
-## Export Specifications
+## Especificaciones de exportación
 
-| Format | Size | Resolution | Use case |
-|--------|------|------------|----------|
-| PNG | 354 × 354 px | 300 DPI (3 cm) | Digital files, WhatsApp, email |
-| SVG | Scalable | Vector | Laser engraving, imprenta, Illustrator |
+| Formato | Tamaño | Resolución | Uso recomendado |
+|---------|--------|------------|-----------------|
+| PNG | 354 × 354 px | 300 DPI (3 cm) | Archivos digitales, WhatsApp, email |
+| SVG | Escalable | Vectorial | Grabado láser, imprenta, Illustrator |
 
 ---
 
-## Project Structure
+## Estructura del proyecto
 
 ```
-├── index.html   # Markup and layout
-├── style.css    # Design system (dark industrial aesthetic)
-└── app.js       # QR generation, URL cleaning, export logic
+├── index.html   # Estructura y layout
+├── style.css    # Sistema de diseño (estética industrial oscura)
+└── app.js       # Generación de QR, limpieza de URLs, lógica de exportación
 ```
 
-**Dependencies (CDN, loaded once):**
-- [`qrcode`](https://github.com/soldair/node-qrcode) via jsDelivr — QR generation
+**Dependencias (CDN, se cargan una sola vez):**
+- [`qrcode`](https://github.com/soldair/node-qrcode) via jsDelivr — generación del QR
 - [Bebas Neue](https://fonts.google.com/specimen/Bebas+Neue), [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono), [Outfit](https://fonts.google.com/specimen/Outfit) via Google Fonts
 
-After the first load, the page works entirely offline (fonts are cached by the browser).
+Tras la primera carga, la página funciona completamente offline (las fuentes quedan en caché del navegador).
 
 ---
 
-## Technical Notes
+## Notas técnicas
 
-- Error correction level is always **L** — lowest redundancy, fewest modules
-- QR version is auto-detected from the encoded URL length; no manual selection needed
-- The quiet zone (white border) is set to **1 module** — sufficient for modern scanners, maximizes QR size in the print area
-- PNG export draws on an explicit white canvas before compositing the QR, ensuring no transparent background issues
+- El nivel de corrección de errores es siempre **L** — mínima redundancia, menos módulos
+- La versión del QR se detecta automáticamente según la longitud de la URL codificada
+- La zona de silencio (borde blanco) es de **1 módulo** — suficiente para lectores modernos, maximiza el tamaño del QR en el área de impresión
+- La exportación PNG dibuja sobre un canvas blanco explícito antes de componer el QR, garantizando que no haya fondo transparente
 
 ---
 
-## License
+## Licencia
 
-MIT — free to use, modify, and distribute.
+MIT — libre de usar, modificar y distribuir.
