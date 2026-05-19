@@ -154,9 +154,12 @@
   function showResult() {
     emptyStateEl.classList.add('hidden');
     resultStateEl.classList.remove('hidden');
-    // Double rAF so the browser has time to paint before the transition runs
     requestAnimationFrame(() =>
-      requestAnimationFrame(() => resultStateEl.classList.add('visible'))
+      requestAnimationFrame(() => {
+        resultStateEl.classList.add('visible');
+        // En móvil hace scroll al resultado para que el QR quede visible
+        resultStateEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      })
     );
   }
 
@@ -201,15 +204,19 @@
     return str.trim().length > 0;
   }
 
+  // ── iOS DETECTION ────────────────────────────────────────
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
   // ── DOWNLOAD PNG (354×354 = 3 cm @ 300 DPI) ──────────────
   dlPngBtn.addEventListener('click', async () => {
     if (!state.url) return;
 
-    // Render QR onto a fresh temp canvas
+    // En iOS hay que abrir la ventana ANTES del await (gesto síncrono)
+    const iosWin = isIOS ? window.open('', '_blank') : null;
+
     const tmp = document.createElement('canvas');
     await QRCode.toCanvas(tmp, state.url, { ...QR_OPTS, width: 354 });
 
-    // Composite onto a canvas with guaranteed white background
     const out = document.createElement('canvas');
     out.width = 354;
     out.height = 354;
@@ -218,10 +225,21 @@
     ctx.fillRect(0, 0, 354, 354);
     ctx.drawImage(tmp, 0, 0);
 
-    const a = document.createElement('a');
-    a.download = 'qr-llavero.png';
-    a.href = out.toDataURL('image/png');
-    a.click();
+    const dataUrl = out.toDataURL('image/png');
+
+    if (isIOS && iosWin) {
+      iosWin.document.write(
+        '<style>body{margin:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:16px}' +
+        'img{max-width:90vw;max-height:80vh}p{color:#fff;font-family:sans-serif;font-size:14px;text-align:center;padding:0 16px}</style>' +
+        `<img src="${dataUrl}">` +
+        '<p>Mantén presionada la imagen y elige "Guardar imagen"</p>'
+      );
+    } else {
+      const a = document.createElement('a');
+      a.download = 'qr-llavero.png';
+      a.href = dataUrl;
+      a.click();
+    }
   });
 
   // ── DOWNLOAD SVG ──────────────────────────────────────────
@@ -229,12 +247,18 @@
     if (!state.svgContent) return;
 
     const blob = new Blob([state.svgContent], { type: 'image/svg+xml' });
-    const url  = URL.createObjectURL(blob);
-    const a    = document.createElement('a');
-    a.download = 'qr-llavero.svg';
-    a.href     = url;
-    a.click();
-    URL.revokeObjectURL(url);
+    const blobUrl = URL.createObjectURL(blob);
+
+    if (isIOS) {
+      // En iOS, window.open en click síncrono sí funciona
+      window.open(blobUrl, '_blank');
+    } else {
+      const a = document.createElement('a');
+      a.download = 'qr-llavero.svg';
+      a.href = blobUrl;
+      a.click();
+      URL.revokeObjectURL(blobUrl);
+    }
   });
 
 })();

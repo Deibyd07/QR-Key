@@ -161,7 +161,7 @@ body {
   border-top: 2px solid var(--amber);
   color: var(--text);
   font-family: var(--mono);
-  font-size: 14px;
+  font-size: 16px; /* ≥16px evita auto-zoom en iOS Safari */
   font-weight: 400;
   padding: 14px 76px 14px 16px;
   outline: none;
@@ -275,6 +275,8 @@ body {
   text-transform: uppercase;
   padding: 17px 24px;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   position: relative;
   overflow: hidden;
   transition: background var(--transition), transform 0.08s;
@@ -577,6 +579,8 @@ body {
   border-left: 2px solid var(--amber);
   color: var(--text);
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition: background var(--transition), border-color var(--transition), transform 0.1s;
   text-align: left;
   width: 100%;
